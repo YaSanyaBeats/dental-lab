@@ -1,0 +1,83 @@
+/* lab-stats.html */
+.lab-stats {
+    overflow: clip;
+    &__label {
+        margin: 0 16px;
+    }
+
+    &__container {
+        padding: 0;
+    }
+
+    &__row {
+        display: flex;
+        justify-content: space-between;
+        gap: 24px;
+        margin-top: 40px;
+        padding: 0 16px;
+    }
+
+    &__item {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+    }
+
+    &__value {
+        line-height: 1;
+        text-align: right;
+        &_one {
+            flex: 0 0 90px;
+        }
+        &_two {
+            flex: 0 0 185px;
+        }
+        &_three {
+            flex: 0 0 271px;
+        }
+    }
+
+    &__caption {
+        font-weight: 500;
+        line-height: 1.25;
+    }
+}
+
+@include media($laptop) {
+    .lab-stats {
+        &__value {
+            &_one {
+                flex-basis: 70px;
+            }
+            &_two {
+                flex-basis: 140px;
+            }
+            &_three {
+                flex-basis: 210px;
+            }
+        }
+    }
+}
+
+@include media($tablet) {
+    .lab-stats {
+        &__row {
+            overflow-x: auto;
+        }
+        &__value {
+            &_one {
+                flex-basis: 45px;
+            }
+            &_two {
+                flex-basis: 90px;
+            }
+            &_three {
+                flex-basis: 135px;
+            }
+        }
+        &__item {
+            gap: 24px;
+            flex-shrink: 0;
+        }
+    }
+}

@@ -1,0 +1,32 @@
+<div class="service-modal" id="service-modal" aria-hidden="true">
+    <div class="service-modal__backdrop" data-close-service-modal></div>
+    <div class="service-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="service-modal-title">
+        <button type="button" class="service-modal__close" data-close-service-modal>×</button>
+        <div class="service-modal__body">
+            <h2 class="service-modal__title" id="service-modal-title">Услуга</h2>
+            <div class="service-modal__meta">
+                <div>
+                    <p class="service-modal__meta-label">Ориентировочная стоимость</p>
+                    <p class="service-modal__price" id="service-modal-price">—</p>
+                </div>
+            </div>
+            <p class="service-modal__desc" id="service-modal-desc"></p>
+        </div>
+        <div class="service-modal__footer">
+            <p class="service-modal__form-title">Заказать расчёт</p>
+            <form class="service-modal__form" action="#" method="post">
+                <div class="service-modal__row">
+                    <div class="service-modal__field">
+                        <label for="modal-name">Имя</label>
+                        <input id="modal-name" type="text" name="name" autocomplete="name">
+                    </div>
+                    <div class="service-modal__field">
+                        <label for="modal-phone">Телефон</label>
+                        <input id="modal-phone" type="tel" name="phone" autocomplete="tel">
+                    </div>
+                </div>
+                <button type="submit" class="button button--mint service-modal__submit">Отправить</button>
+            </form>
+        </div>
+    </div>
+</div>

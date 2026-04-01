@@ -1,84 +1,133 @@
 .hero {
-    width: 100%;
-    margin-bottom: 60px;
-    &__container {
+    margin-top: -104px;
+    position: relative;
+    padding-bottom: 90vh;
+    overflow: hidden;
+    &__gradient {
+        padding-top: 204px;
+        background: linear-gradient(107.52deg, #6CE9C9 -10.24%, #6157F6 36.01%, #0E0E0E 82.27%);
+        height: 90vh;
+    }
+    &__container {}
+    &__info {
         display: flex;
         justify-content: space-between;
-        gap: 40px;
+        align-items: center;
+        gap: 64px;
     }
-    &__left {
+    &__title {
+        color: white;
+        text-transform: uppercase;
+        max-width: 900px;
+        margin: 0;
+    }
+    &__text {
+        color: #E7E7E7;
+        max-width: 550px;
+        line-height: 1.4;
+    }
+    &__video {
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 50%;
+        aspect-ratio: 2;
+        transition: .2s ease-out;
+        @include any-hover {
+            opacity: 1;
+            .hero__video-icon {
+                color: white;
+            }
+        }
+    }
+    &__video-img {
+        width: 100%;
+        height: 100%;
+    }
+    &__video-icon-wrapper {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background-color: #6CE9C9;
+        border-radius: 50%;
+        width: 120px;
+        height: 120px;
         display: flex;
         align-items: center;
-        gap: 40px;
+        justify-content: center;
+        cursor: pointer;
     }
-    &__name-wrapper {
-        display: flex;
-        flex-direction: column;
-    }
-    &__name {
-        font-size: 96px;
-        font-weight: bold;
-        text-align: right;
-        margin-bottom: 40px;
-        margin-top: 0;
-    }
-    &__nick {
-        opacity: .5;
-        font-size: 24px;
-        text-align: right;
-    }
-    &__img {
-        object-fit: contain;
-    }
-    &__right {
-        min-width: 500px;
-    }
-    &__title {}
-    &__code {
-        margin-bottom: 15px;
-    }
-}
-
-@include media($laptop) {
-    .hero {
-        &__name {
-            font-size: 64px;
-        }
-        &__img {
-            width: 200px;
-            height: 200px;
-        }
+    &__video-icon {
+        margin-right: 3px;
+        color: transparent;
+        transition: .2s;
     }
 }
 
 @include media($tablet) {
     .hero {
-        &__container {
+        padding-bottom: 150px;
+        &__video {
+            position: relative;
+            width: 100%;
+            transform: translateY(-50%) scale(0.5);
+            height: 0;
+        }
+        &__video-img {
+            height: auto;
+            aspect-ratio: 1.7;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform: translateY(-50%);
+        }
+        &__video-icon-wrapper {
+            z-index: 2;
+        }
+        &__gradient {
+            padding-top: 146px;
+        }
+        &__info {
             flex-direction: column;
-            align-items: center;
+            align-items: start;
+            gap: 24px;
+        }
+        &__video-icon {
+            margin-right: 0;
         }
     }
 }
 
 @include media($mobile) {
     .hero {
-        &__name {
-            font-size: 36px;
-            margin-bottom: 10px;
+        padding-bottom: 112px;
+        &__text {
+            line-height: 22px;
         }
-        &__nick {
-            font-size: 18px;
+        &__video {
+            width: calc(100% - 30px);
+            transform: none;
+            margin: 0 auto;
         }
-        &__left {
-            gap: 20px;
+        &__video-img {
+            transform: translate(-50%, -50%);
+            left: 50%;
         }
-        &__img {
-            width: 120px;
-            height: 120px;
-            align-self: stretch;
+        &__gradient {
+            height: 500px;
         }
-        &__right {
-            min-width: 100%;
+        &__video-icon-wrapper {
+            width: 80px;
+            height: 80px;
+        }
+        &__video-icon {
+            width: 32px;
+            height: 32px;
         }
     }
 }

@@ -1,12 +1,210 @@
 .footer {
-    margin: 30px 0;
+    background: linear-gradient(107.52deg, #6CE9C9 -10.24%, #6157F6 82.27%);
     &__container {
+        display: flex;
+        flex-direction: column;
+        color: white;
     }
-    &__text {
-        text-align: center;
-        display: block;
-        color: #848484;
+    &__top {
+        display: flex;
+        border-bottom: 1px solid #D1CFF0;
+    }
+    &__left {
+        flex: 0 0 50%;
+        display: flex;
+        flex-direction: column;
+        padding: 60px 60px 60px 0;
+        border-right: 1px solid #D1CFF0;
+        gap: 64px;
+    }
+    &__logo-link {}
+    &__logo {
+        width: 450px;
+        color: transparent;
+        .medium-letter {
+            color: white;
+        }
+        .big-letter {
+            color: #6CE9C9;
+        }
+    }
+    &__block {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+    &__block-title {
+        font-weight: 500;
+    }
+    &__block-text {}
+    &__note {}
+    &__right {
+        flex: 0 0 50%;
+        
+    }
+    &__support {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding: 60px;
+        border-bottom: 1px solid #D1CFF0;
+    }
+    &__phone {
+        white-space: nowrap;
+    }
+    &__mail {
+        font-weight: 500;
+    }
+    &__menu-wrap {
+        padding: 60px;
+        display: flex;
+        align-items: start;
+        border-bottom: 1px solid #D1CFF0;
+        gap: 32px;
+    }
+    &__menu {
+        flex-grow: 1;
+    }
+    &__menu-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: wrap;
+        max-height: 150px;
+        gap: 12px;
+        padding: 0;
+        margin: 0;
+    }
+    &__to-top {
+        color: #6CE9C9;
+    }
+    &__actions {
+        display: flex;
+        padding: 60px;
+        justify-content: space-between;
+        align-items: end;
+        gap: 24px;
+    }
+    &__socials-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+    &__socials-text {
+        font-weight: 500;
+    }
+    &__socials {
+        display: flex;
+        gap: 4px;
+    }
+    &__social {
+        background-color: white;
+        width: 56px;
+        height: 56px;
+        border-radius: 8px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    &__buttons {
+        display: flex;
+        gap: 24px;
+    }
+    &__brands {
+        display: flex;
+        gap: 16px;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        padding: 32px 0;
+        border-bottom: 1px solid #D1CFF0;
+    }
+    &__brand {
+        object-fit: contain;
+    }
+    &__bottom {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 32px 0;
+    }
+    &__legal-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+    &__copy {
+        font-weight: 300;
+    }
+    &__legal {
+        font-weight: 300;
+    }
+    &__disclaimer {
+        font-weight: 300;
     }
 }
-.container {
+
+@include media($laptop) {
+    .footer {
+        &__actions {
+            flex-direction: column;
+            align-items: start;
+        }
+        &__buttons {
+            flex-direction: column;
+            width: 100%;
+            margin-top: -80px;
+        }
+        &__button-order {
+            margin-left: 140px;
+        }
+    }
+}
+
+@include media($tablet) {
+    .footer {
+        &__logo {
+            width: 250px;
+        }
+        &__top {
+            flex-direction: column;
+        }
+        &__left {
+            flex: 1 1 auto;
+            border: none;
+            gap: 32px;
+            padding-bottom: 24px;
+            padding-right: 0;
+        }
+        &__right {
+            flex: 1 1 auto;
+        }
+        &__support {
+            padding: 0 0 32px 0;
+        }
+        &__menu-wrap {
+            padding: 32px 0;
+        }
+        &__actions {
+            padding: 32px 0;
+        }
+        &__legal-row {
+            flex-direction: column;
+        }
+    }
+}
+
+@include media($mobile) {
+    .footer {
+        &__support {
+            gap: 12px;
+        }
+        &__menu-list {
+            max-height: 130px;
+        }
+        &__brand {
+            flex: 0 1 45%;
+            width: 45%;
+        }
+    }
 }

@@ -1,0 +1,12 @@
+.slogan {
+    padding: 40px 0 160px 0;
+    &__container {}
+    &__img {
+        width: 100vw;
+    }
+}
+@include media($tablet) {
+    .slogan {
+        padding-bottom: 50px;
+    }
+}

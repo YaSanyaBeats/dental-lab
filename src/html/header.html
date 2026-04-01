@@ -1,19 +1,48 @@
-<header class="header">
-    <div class="header__container container">
-        <span class="header__logo">
-            <a href="https://yasanyabeats.ru/" target="_blank">YaSanyaBeats</a> | 
-            <a href="https://github.com/YaSanyaBeats/initGulp/" target="_blank">Init Gulp</a>
-        </span>
-        <div class="header__social social">
-            <a href="https://github.com/YaSanyaBeats/" target="_blank">
-                <img class="social__icon" src="@img/icons/github.svg" uk-svg>
+<header class="header" uk-sticky>
+    <div class="container header__container">
+        <div class="header__left">
+            <a class="header__logo" href="/">
+                <img class="header__logo-img" src="@img/logo.svg" uk-svg>
             </a>
-            <a href="https://t.me/yasanyabeats/" target="_blank">
-                <img class="social__icon" src="@img/icons/telegram.svg" uk-svg>
+            <nav class="header__nav text_16 text_alt hidden_tablet">
+                <ul class="header__menu">
+                    <li>
+                        <a href="#catalog">Услуги</a>
+                    </li>
+                    <li>
+                        <a href="#team">О нас</a>
+                    </li>
+                    <li>
+                        <a href="#price">Цены</a>
+                    </li>
+                    <li>
+                        <a href="#cases">Кейсы</a>
+                    </li>
+                    <li>
+                        <a href="#testimonials">Отзывы</a>
+                    </li>
+                    <li>
+                        <a href="#education">Обучение</a>
+                    </li>
+                    <li>
+                        <a href="#contacts-map">Контакты</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        <div class="header__right hidden_tablet">
+            <a class="header__phone text_26 text_alt" href="tel:+73833090090">+7 (383) 309-00-90</a>
+            <button class="button button_accent header__order">Заказ-наряд</button>
+        </div>
+        
+        <div class="header__mobile show_tablet">
+            <a class="header__mobile-icon-link" href="https://t.me/" target="_blank">
+                <img src="@img/icons/tg.svg" class="header__mobile-icon" uk-svg>
             </a>
-            <a href="https://wa.me/79130050320" target="_blank">
-                <img class="social__icon" src="@img/icons/whatsapp.svg" uk-svg>
+            <a class="header__mobile-icon-link" href="tel:+73833090090">
+                <img src="@img/icons/phone.svg" class="header__mobile-icon" uk-svg>
             </a>
+            <a href="#mobile-menu" class="header__burger" uk-toggle></a>
         </div>
     </div>
 </header>

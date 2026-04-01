@@ -2,15 +2,11 @@
     box-sizing: border-box;
 }
 
-html, body {
-    overflow-x: hidden;
-}
-
 body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    overflow-y: hidden;
+    color: #131313;
 }
 
 .main {
@@ -18,9 +14,19 @@ body {
 }
 
 .container {
-    max-width: #{$laptop + px};
+    max-width: #{$pc + px};
     width: 100%;
-    padding: 0 15px;
+    padding: 0 16px;
     margin: 0 auto;
     height: 100%;
+}
+
+@include media($pc) {
+    .container {
+        max-width: #{$laptop + px};
+    }
+}
+
+.container_fluid {
+    max-width: 100%;
 }

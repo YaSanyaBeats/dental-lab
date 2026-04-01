@@ -1,0 +1,90 @@
+.mobile-menu {
+    &__body {
+        display: flex;
+        flex-direction: column;
+        background-color: #F0EFFFCC;
+        backdrop-filter: blur(30px);
+    }
+    &__top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    &__logo {
+        width: 100px;
+        .big-letter {
+            color: #6CE9C9;
+        }
+    }
+    &__logo-img {}
+    &__mobile {
+        display: flex;
+        align-items: center;
+        gap: 36px;
+        color: #6157F6;
+    }
+    &__mobile-icon-link {}
+    &__mobile-icon {
+        width: 32px;
+        height: 32px;
+        flex-shrink: 0;
+    }
+    &__burger {}
+    &__nav {
+        margin-top: 32px;
+    }
+    &__list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        font-weight: 500;
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+    }
+    &__contacts {
+        margin-top: 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    &__phone {
+        font-weight: 500;
+    }
+    &__mail {
+        font-weight: 500;
+    }
+    &__address {
+        margin-top: 24px;
+    }
+    &__schedule {
+        margin-top: 8px;
+    }
+    &__actions {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-top: 40px;
+    }
+    &__socials-text {
+        font-weight: 500;
+    }
+    &__buttons {
+        display: flex;
+        justify-content: space-between;
+    }
+    &__buttons-social {
+        display: flex;
+        gap: 4px;
+    }
+    &__social {
+        width: 56px;
+        height: 56px;
+        border-radius: 8px;
+        background-color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    &__button-order {}
+}

@@ -1,16 +1,36 @@
 <!DOCTYPE html>
-    <html lang="ru">
+<html lang="ru">
     @@include('html/head.html', {
-        'title': 'Главная'
+        'title': 'Dental Lab — цифровая зуботехническая лаборатория'
     })
-    <body>
+    <body class="page front-page">
         @@include('html/header.html', {})
 
         <main class="main">
             @@include('html/hero.html', {})
+            @@include('html/slogan.html', {})
+            @@include('html/work-types.html', {})
+            @@include('html/catalog.html', {})
+            @@include('html/advantages.html', {})
+            @@include('html/how-work.html', {})
+            @@include('html/lab-stats.html', {})
+            @@include('html/team.html', {})
+            @@include('html/environment.html', {})
+            @@include('html/price-list.html', {})
+            @@include('html/testimonials.html', {})
+            @@include('html/cases.html', {})
+            @@include('html/expert-spotlight.html', {})
+            @@include('html/education.html', {})
+            @@include('html/news.html', {})
+            @@include('html/faq.html', {})
+            @@include('html/consultation.html', {})
+            @@include('html/map.html', {})
         </main>
+
+        @@include('html/modal-mobile-menu.html', {})
+        @@include('html/modal-service.html', {})
 
         @@include('html/footer.html', {})
         @@include('html/script.html', {})
     </body>
-</html> 
+</html>

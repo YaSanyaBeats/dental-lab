@@ -7,6 +7,12 @@
     }
 }
 
+@mixin media-min($width) {
+    @media (min-width: #{$width + px}) {
+        @content;
+    }
+}
+
 // !:not (last-child)
 @mixin notLast() {
     &:not(:last-child) {

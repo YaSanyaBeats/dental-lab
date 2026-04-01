@@ -1,0 +1,105 @@
+.expert-spotlight {
+    padding-top: 160px;
+    background: linear-gradient(0deg, #F6F6FF 0%, #FFFFFF 100%);
+    overflow: hidden;
+    &__container {
+        display: flex;
+        flex-direction: column;
+    }
+    &__decor {
+        display: flex;
+        justify-content: space-between;
+        &_rotate {
+            transform: rotate(90deg);
+        }
+    }
+    &__quote {
+        text-transform: uppercase;
+        text-align: center;
+        color: #131313;
+    }
+    &__layout {
+        display: flex;
+        align-items: end;
+        position: relative;
+        z-index: 2;
+    }
+    &__left {
+        display: flex;
+        flex-direction: column;
+        flex: 1 0 33%;
+        padding-bottom: 60px;
+        padding-right: 60px;
+        gap: 12px;
+    }
+    &__role {
+        color: #6157F6;
+        font-weight: 500;
+    }
+    &__name {
+        text-transform: uppercase;
+        color: #131313;
+        font-weight: 500;
+    }
+    &__visual {
+        flex: 1 0 33%;
+    }
+    &__photo {
+        max-height: 900px;
+    }
+    &__content {
+        flex: 1 0 33%;
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        gap: 32px;
+        padding-bottom: 60px;
+    }
+    &__text {}
+    &__cta {}
+}
+
+@include media($tablet) {
+    .expert-spotlight {
+        padding-top: 80px;
+        &__quote {
+            text-align: left;
+            margin-top: 16px;
+        }
+        &__content {
+            flex-direction: column-reverse;
+        }
+        &__layout {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        &__left {
+            margin-top: 24px;
+            padding-right: 0;
+        }
+        &__visual {
+            display: flex;
+            justify-content: center;
+        }
+        &__cta {
+            width: 100%;
+        }
+        &__photo {
+            max-height: 500px;
+        }
+    }
+}
+
+@include media($mobile) {
+    .expert-spotlight {
+        &__photo {
+            max-height: 360px;
+        }
+        &__left {
+            padding-bottom: 24px;
+        }
+        &__content {
+            gap: 24px;
+        }
+    }
+}

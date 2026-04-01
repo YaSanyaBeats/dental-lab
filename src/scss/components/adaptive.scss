@@ -1,0 +1,444 @@
+// @include media($mobile) {
+//     h1.text_56,
+//     h2.text_56,
+//     h3.text_56,
+//     h4.text_56,
+//     h5.text_56,
+//     h6.text_56 {
+//         font-size: 22px;
+//     }
+
+//     .price-list {
+//         padding-top: 64px;
+//         padding-bottom: 64px;
+
+//         &__top {
+//             flex-direction: column;
+//             align-items: flex-start;
+//             gap: 24px;
+//         }
+
+//         &__aside {
+//             align-items: stretch;
+//             width: 100%;
+//         }
+
+//         &__aside-text {
+//             max-width: none;
+//         }
+
+//         &__tabs {
+//             margin-top: 32px;
+//             flex-wrap: wrap;
+//             gap: 0;
+//         }
+
+//         &__tab {
+//             flex: 1 1 auto;
+//             min-width: min(140px, 50%);
+//             padding-bottom: 12px;
+//             font-size: 14px;
+//         }
+
+//         &__row {
+//             flex-direction: column;
+//             align-items: flex-start;
+//             gap: 8px;
+//         }
+
+//         &__price {
+//             padding-right: 0;
+//             align-self: stretch;
+//         }
+
+//         &__sum {
+//             align-items: flex-end;
+//         }
+//     }
+
+//     .testimonials {
+//         padding-bottom: 64px;
+
+//         &__header {
+//             flex-direction: column;
+//             align-items: flex-start;
+//             gap: 24px;
+//         }
+
+//         &__intro {
+//             flex: 1 1 auto;
+//             max-width: 100%;
+//         }
+
+//         &__title {
+//             margin-top: 20px;
+//         }
+
+//         &__text {
+//             margin-top: 20px;
+//             max-width: none;
+//         }
+
+//         &__controls {
+//             max-width: none;
+//             margin-top: 24px;
+//             flex-wrap: wrap;
+//             gap: 16px;
+//         }
+
+//         &__rating {
+//             padding-right: 0;
+//             flex-wrap: wrap;
+//             gap: 12px;
+//         }
+
+//         &__logos {
+//             flex-wrap: wrap;
+//             justify-content: flex-start;
+//         }
+
+//         &__logo {
+//             width: 72px;
+//             height: 72px;
+
+//             @include notFirst {
+//                 margin-left: -12px;
+//             }
+//         }
+
+//         &__slider {
+//             margin-top: 32px;
+//         }
+
+//         &__slide-wrapper {
+//             width: calc(100vw - 32px);
+//             max-width: 100%;
+//             padding-right: 8px;
+//         }
+
+//         &__slide-top {
+//             flex-direction: column;
+//             align-items: flex-start;
+//             gap: 16px;
+//             padding: 20px;
+//         }
+
+//         &__slide-mid {
+//             padding-left: 20px;
+//             max-height: 240px;
+//         }
+
+//         &__quote-title {
+//             padding-right: 16px;
+//         }
+
+//         &__quote-body {
+//             margin-right: 0;
+//             padding-right: 12px;
+//         }
+
+//         &__slide-bottom {
+//             flex-direction: column;
+//             align-items: flex-start;
+//             padding: 20px;
+//             gap: 12px;
+//         }
+
+//         &__thumb {
+//             width: 96px;
+//             height: 96px;
+//         }
+
+//         &__thumb-wrapper {
+//             @include notFirst {
+//                 margin-left: -40px;
+//             }
+//         }
+//     }
+
+//     .cases {
+//         padding: 64px 0;
+
+//         &__header {
+//             flex-direction: column;
+//             align-items: flex-start;
+//             margin-top: 20px;
+//             gap: 24px;
+//         }
+
+//         &__title {
+//             width: 100%;
+//         }
+
+//         &__side {
+//             width: 100%;
+//             flex: 1 1 auto;
+//             gap: 24px;
+//         }
+
+//         &__controls {
+//             flex-wrap: wrap;
+//             gap: 16px;
+//         }
+
+//         &__slider {
+//             margin-top: 32px;
+//         }
+
+//         &__slide {
+//             width: calc(100vw - 32px);
+//             max-width: 100%;
+//             padding-right: 8px;
+//         }
+
+//         &__slide-mid,
+//         &__slide-bot {
+//             padding: 20px;
+//         }
+
+//         &__slide-bot {
+//             flex-direction: column;
+//             align-items: flex-start;
+//             gap: 16px;
+
+//             &::before {
+//                 width: calc(100% - 40px);
+//             }
+//         }
+//     }
+
+//     .expert-spotlight {
+//         padding-top: 64px;
+
+//         &__decor {
+//             justify-content: center;
+//             gap: 8px;
+
+//             img,
+//             svg {
+//                 max-width: 40px;
+//                 height: auto;
+//             }
+//         }
+
+//         &__layout {
+//             flex-direction: column;
+//             align-items: stretch;
+//         }
+
+//         &__left {
+//             flex: 1 1 auto;
+//             padding: 0 0 24px;
+//             padding-right: 0;
+//         }
+
+//         &__visual {
+//             flex: 1 1 auto;
+//             order: -1;
+//             text-align: center;
+//         }
+
+//         &__photo {
+//             max-height: min(420px, 55vh);
+//             width: 100%;
+//             max-width: 100%;
+//             object-fit: contain;
+//         }
+
+//         &__content {
+//             flex: 1 1 auto;
+//             padding-bottom: 0;
+//             gap: 24px;
+//         }
+
+//         &__cta {
+//             width: 100%;
+//             max-width: 100%;
+//         }
+//     }
+
+//     .education {
+//         padding: 64px 0;
+
+//         &__header {
+//             flex-direction: column;
+//             align-items: flex-start;
+//             gap: 24px;
+//         }
+
+//         &__side {
+//             flex: 1 1 auto;
+//             width: 100%;
+//             gap: 24px;
+//         }
+
+//         &__title {
+//             max-width: none;
+//         }
+
+//         &__controls {
+//             flex-wrap: wrap;
+//             gap: 16px;
+//         }
+
+//         &__slider {
+//             margin-top: 32px;
+//         }
+
+//         &__slide {
+//             width: calc(100vw - 32px);
+//             max-width: 100%;
+//             padding-right: 8px;
+//         }
+
+//         &__slide-mid {
+//             padding: 20px 20px 16px;
+//         }
+
+//         &__slide-bot {
+//             flex-direction: column;
+//             align-items: stretch;
+//             padding: 0 20px 20px;
+//             gap: 16px;
+//         }
+
+//         &__more-btn {
+//             margin-top: 32px;
+//             width: 100%;
+//             max-width: 100%;
+//             text-align: center;
+//         }
+//     }
+
+//     .news {
+//         &__header {
+//             gap: 24px;
+//         }
+
+//         &__intro {
+//             flex-direction: column;
+//             align-items: stretch;
+//             gap: 20px;
+//         }
+
+//         &__header-left {
+//             width: 100%;
+//         }
+
+//         &__controls {
+//             flex: 1 1 auto;
+//             width: 100%;
+//             justify-content: space-between;
+//         }
+
+//         &__slider {
+//             margin-top: 32px;
+//         }
+
+//         &__slide {
+//             width: calc(100vw - 32px);
+//             max-width: 100%;
+//             padding-right: 8px;
+//         }
+
+//         &__more-btn {
+//             margin-top: 32px;
+//             width: 100%;
+//             max-width: 100%;
+//             text-align: center;
+//         }
+//     }
+
+//     .news-card {
+//         min-height: 420px;
+
+//         &__blur {
+//             height: 220px;
+//         }
+
+//         &__body {
+//             min-height: 220px;
+//             padding: 20px;
+//             gap: 12px;
+//         }
+//     }
+
+//     .faq {
+//         padding: 64px 0;
+
+//         &__container {
+//             flex-direction: column;
+//             gap: 32px;
+//         }
+
+//         &__intro-wrapper {
+//             flex: 1 1 auto;
+//             width: 100%;
+//         }
+
+//         &__intro {
+//             gap: 20px;
+//         }
+
+//         &__accordion {
+//             width: 100%;
+//         }
+
+//         &__question {
+//             align-items: flex-start;
+//             gap: 12px;
+//         }
+
+//         &__question-title {
+//             font-size: 16px;
+//             line-height: 1.3;
+//         }
+
+//         &__icon {
+//             width: 48px;
+//             height: 48px;
+//             flex-shrink: 0;
+
+//             &::before {
+//                 width: 16px;
+//             }
+
+//             &::after {
+//                 height: 16px;
+//             }
+//         }
+
+//         &__answer {
+//             padding-top: 12px;
+//         }
+//     }
+
+//     .consultation {
+//         padding: 48px 0;
+
+//         &__container {
+//             flex-direction: column;
+//             gap: 32px;
+//         }
+
+//         &__left {
+//             flex: 1 1 auto;
+//             width: 100%;
+//         }
+
+//         &__form {
+//             flex: 1 1 auto;
+//             width: 100%;
+//         }
+
+//         &__decor {
+//             display: none;
+//         }
+
+//         &__submit {
+//             width: 100%;
+//             max-width: 100%;
+//             align-self: stretch;
+//         }
+//     }
+// }

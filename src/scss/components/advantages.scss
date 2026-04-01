@@ -1,0 +1,223 @@
+/* advantages.html */
+.advantages {
+    position: relative;
+    background: #f4f5f9;
+    overflow: clip;
+
+    &__container {}
+
+    &__pin-host {
+        position: relative;
+        min-height: 100vh;
+    }
+
+    &__pin-sticky {
+        background: #f4f5f9;
+        position: sticky;
+        top: 0;
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        max-height: 100vh;
+        padding: 240px 0 60px 0;
+    }
+
+    &__viewport {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    &__header {
+        display: flex;
+        justify-content: space-between;
+    }
+    &__logo {
+        width: 1120px;
+        position: absolute;
+        top: 104px;
+        right: 0;
+        .medium-letter {
+            color: black;
+            opacity: 1;
+        }
+        .big-letter {
+            color: #6CE9C9;
+            opacity: 1;
+        }
+        path {
+            opacity: 0;
+        }
+    }
+    &__label {
+
+    }
+    &__track {
+        display: flex;
+        gap: 24px;
+        width: max-content;
+        will-change: transform;
+        margin-top: -200px;
+    }
+    &__slide-wrapper {
+        flex: 0 0 670px;
+        height: auto;
+        min-height: 400px;
+        display: flex;
+        align-items: end;
+        &_first {
+            .advantages {
+                &__slide {
+                    justify-content: end;
+                    background-color: transparent;
+                    backdrop-filter: none;
+                    padding: 0;
+                }
+            }
+        }
+    }
+    &__slide {
+        width: 100%;
+        padding: 32px;
+        background: #FFFFFFBB;
+        backdrop-filter: blur(10px);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 32px;
+        height: 100%;
+        
+    }
+    &__text {
+        color: #6C6C6C;
+        line-height: 1.3;
+    }
+    &__slide-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 24px;
+    }
+    &__slide-title {
+        flex-grow: 1;
+        font-weight: 500;
+        color: #131313;
+        margin: 0;
+    }
+    &__slide-count {
+        color: #131313;
+        font-weight: 500;
+        &_color {
+            color: #6157F6;
+        }
+    }
+    &__slide-count-wrapper {
+        display: flex;
+        flex-shrink: 0;
+        gap: 8px;
+    }
+    &__slide-bottom {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+    }
+    &__slide-text {
+        color: #6C6C6C;
+        line-height: 1.3;
+    }
+    &__slide-metric {
+        display: flex;
+        align-items: end;
+        gap: 14px;
+    }
+    &__slide-metric-num {
+        line-height: 1;
+        sup {
+            font-size: 60%;
+            top: -0.45em;
+        }
+    }
+    &__slide-metric-text {
+        font-weight: 500;
+        margin-bottom: 7px;
+    }
+    &__slide-metric-prefix {
+        font-weight: 500;
+        margin-bottom: 7px;
+    }
+    &__track-wrapper {
+        overflow: visible;
+    }
+    &__pagination {
+        display: none;
+    }
+    &__bottom-text {
+        display: none;
+    }
+}
+
+@include media($laptop) {
+    .advantages {
+        &__logo {
+            width: 700px;
+        }
+        &__slide-wrapper {
+            flex: 0 0 450px;
+        }
+        &__pin-sticky {
+            padding-top: 140px;
+        }
+    }
+}
+
+@include media($tablet) {
+    .advantages {
+        &__track-wrapper {
+            width: 100%;
+        }
+        &__track {
+            gap: 0;
+            margin-top: 120px;
+        }
+        &__logo {
+            width:500px;
+        }
+        &__slide-wrapper {
+            flex: 0 0 400px;
+            padding-right: 12px;
+            box-sizing: content-box;
+            &_first {
+                display: none;
+            }
+        }
+        &__pin-sticky {
+            padding-top: 80px;
+            padding-bottom: 80px;
+            max-height: unset;
+            height: auto;
+        }
+        &__pagination {
+            margin-top: 12px;
+            display: flex;
+            justify-content: center;
+        }
+        &__bottom-text {
+            display: flex;
+            color: #6C6C6C;
+            margin-top: 32px;
+            line-height: 1.3;
+        }
+    }
+}
+
+@include media($mobile) {
+    .advantages {
+        &__slide-wrapper {
+            flex: 0 0 308px;
+        }
+        &__logo {
+            width: 220px;
+            margin-top: 42px;
+        }
+    }
+}

@@ -1,0 +1,35 @@
+<section class="consultation" id="consultation">
+    <div class="container consultation__container">
+        <div class="consultation__left">
+            <div class="consultation__section-label section-label">Нужна консультация?</div>
+            <h2 class="consultation__title text_56 text_laptop-40 text_mobile-22 text_alt">Мы всегда<br>на связи</h2>
+            <div class="consultation__text text_22 text_mobile-16">Заполните форму, и наш специалист свяжется с вами, уточнит детали и подскажет оптимальное решение</div>
+        </div>
+        <form class="consultation__form" action="#" method="post">
+            <img src="@img/icons/figure.svg" class="consultation__decor" uk-svg>
+            <label class="consultation__field">
+                <div class="consultation__label-input text_14 text_mobile-12">Имя <span class="input__required">*</span></div>
+                <input class="consultation__input input text_22 text_mobile-16" type="text" name="name" placeholder="Ваше имя">
+            </label>
+            <label class="consultation__field">
+                <div class="consultation__label-input text_14 text_mobile-12">Телефон <span class="input__required">*</span></div>
+                <input class="consultation__input input text_22 text_mobile-16" type="tel" name="phone" placeholder="+7">
+            </label>
+            <label class="consultation__check checkbox">
+                <input class="consultation__checkbox checkbox__real-input" type="checkbox" name="marketing">
+                <div class="checkbox__input">
+                    <img src="@img/icons/check.svg" class="checkbox__icon">
+                </div>
+                <div class="consultation__check-text text_14 text_mobile-12">Я даю согласие на получение информационной и рекламной рассылки</div>
+            </label>
+            <label class="consultation__check checkbox">
+                <input class="consultation__checkbox checkbox__real-input" type="checkbox" name="privacy" required>
+                <div class="checkbox__input">
+                    <img src="@img/icons/check.svg" class="checkbox__icon">
+                </div>
+                <div class="consultation__check-text text_14 text_mobile-12">Я даю <a href="#">согласие на обработку персональных данных</a> и принимаю условия <a href="#">политики конфиденциальности</a></div>
+            </label>
+            <button class="button button_accent consultation__submit">Отправить</button>
+        </form>
+    </div>
+</section>

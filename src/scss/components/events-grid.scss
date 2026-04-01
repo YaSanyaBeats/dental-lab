@@ -1,0 +1,38 @@
+.events-grid {
+    padding-bottom: 160px;
+    &__container {}
+    &__title {
+        margin: 0;
+        color: #131313;
+    }
+    &__grid {
+        margin-top: 60px;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 12px;
+    }
+}
+
+.education-card {
+    width: auto;
+    padding-right: 0;
+}
+
+@include media($tablet) {
+    .events-grid {
+        padding-bottom: 120px;
+        &__grid {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+}
+
+@include media($mobile) {
+    .events-grid {
+        padding-bottom: 80px;
+        &__grid {
+            margin-top: 32px;
+            grid-template-columns: 1fr;
+        }
+    }
+}
