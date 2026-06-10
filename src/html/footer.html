@@ -65,7 +65,7 @@
                     </div>
                     <div class="footer__buttons">
                         <button class="button button_accent footer__button-order">Заказ-наряд</button>
-                        <button class="button button_accent">Записаться на экскурсию</button>
+                        <a href="#modal-order" class="button button_accent" uk-toggle>Записаться на экскурсию</a>
                     </div>
                 </div>
             </div>
@@ -91,3 +91,81 @@
         </div>
     </div>
 </footer>
+
+<div id="modal-order" class="modal-order__offcanvas fix-offcanvas" uk-offcanvas="flip: true; overlay: true">
+    <div class="uk-offcanvas-bar">
+        <div class="modal-order">
+            <div class="modal-order__body">
+                <button class="modal-order__close close-popup close-popup_btn">
+                    <img src="@img/icons/close.svg" class="close-popup__icon svg-stroke" uk-svg>
+                </button>
+                <h2 class="modal-order__title text_56 text_pc-40 text_mobile-22 text_alt">Записаться на экскурсию в лабораторию</h2>
+                <form class="modal-order__form full-form ajax-form" action="#" method="post" enctype="multipart/form-data">
+                    <div class="full-form__grid">
+                        <label class="full-form__field input__field">
+                            <div class="input__info-wrapper">
+                                <div class="full-form__label text_14">Имя <span class="input__required">*</span></div>
+                                <div class="input__error-text">Обязательное</div>
+                            </div>
+                            <input class="full-form__input input text_22 text_pc-18 text_mobile-16" name="name" type="text" placeholder="Ваше имя">
+                        </label>
+                        <label class="full-form__field input__field">
+                            <div class="input__info-wrapper">
+                                <div class="full-form__label text_14">Телефон <span class="input__required">*</span></div>
+                                <div class="input__error-text">Неверный номер</div>
+                            </div>
+                            <input class="full-form__input input text_22 text_pc-18 text_mobile-16" name="phone" type="tel" placeholder="+7">
+                        </label>
+                        <label class="full-form__field">
+                            <div class="full-form__label text_14">Почта</div>
+                            <input class="full-form__input input text_22 text_pc-18 text_mobile-16" name="email" type="email" placeholder="Email">
+                        </label>
+                    </div>
+                    <label class="full-form__field">
+                        <div class="full-form__label text_14">Сообщение</div>
+                        <textarea class="full-form__textarea textarea text_22 text_mobile-16" name="message" rows="4" placeholder="Комментарий"></textarea>
+                    </label>
+
+                    <div class="full-form__attach attach">
+                        <input class="attach__file-input" name="attachment" type="file" accept=".pdf,.jpg,.jpeg,.png" multiple>
+                        <div class="attach__file-label">
+                            <img src="@img/icons/attach.svg" class="attach__file-icon">
+                            <div class="attach__file-meta">
+                                <div class="attach__file-title text_16 text_mobile-14">Прикрепить файл</div>
+                                <div class="attach__file-hint text_14 text_mobile-12">до 10 мб</div>
+                            </div>
+                        </div>
+                        <div class="attach__files"></div>
+                    </div>
+
+                    <div class="full-form__footer">
+                        <div class="full-form__checks">
+                            <label class="checkbox checkbox_required">
+                                <input class="checkbox__real-input" type="checkbox" name="privacy">
+                                <div class="checkbox__input">
+                                    <img src="@img/icons/check.svg" class="checkbox__icon">
+                                </div>
+                                <div class="text_14 text_mobile-12 checkbox__text">Я даю <a href="#">согласие на обработку персональных данных</a> и принимаю условия <a href="#">политики конфиденциальности</a></div>
+                            </label>
+                            <label class="checkbox">
+                                <input class="checkbox__real-input" type="checkbox" name="marketing">
+                                <div class="checkbox__input">
+                                    <img src="@img/icons/check.svg" class="checkbox__icon">
+                                </div>
+                                <div class="text_14 text_mobile-12 checkbox__text">Я даю согласие на получение информационной и рекламной рассылки</div>
+                            </label>
+                        </div>
+                        <button class="button button_accent ajax-form__btn modal-order__submit">Отправить</button>
+                    </div>
+
+                    <div class="full-form__success">
+                        <div class="full-form__success-title text_56 text_laptop-40 text_mobile-26 text_alt">Спасибо!</div>
+                        <div class="full-form__success-subtitle text_26 text_laptop-18 text_alt">Мы уже получили ваше сообщение.</div>
+                        <div class="full-form__success-text text_22 text_mobile-16">Оператор свяжется с вами в течение 15 минут для уточнения деталей.</div>
+                        <button class="button button_accent full-form__success-btn close-popup_btn">Хорошо</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

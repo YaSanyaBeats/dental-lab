@@ -2,6 +2,15 @@
     &__container {
         max-width: 1200px;
     }
+    &__head {
+        display: flex;
+        justify-content: space-between;
+        gap: 60px;
+    }
+    &__head-left {
+        display: flex;
+        flex-direction: column;
+    }
     &__title {
         color: #131313;
         margin: 0;
@@ -10,7 +19,6 @@
     &__date {
         color: #6157F6;
         font-weight: 500;
-        margin-top: 24px;
         display: block;
     }
     &__img {
@@ -19,6 +27,85 @@
         margin-bottom: 32px;
     }
     &__section {}
+    &__meta {
+        display: flex;
+        align-items: center;
+        margin-top: 24px;
+        gap: 24px;
+    }
+    &__meta-circle {
+        width: 4px;
+        height: 4px;
+        border-radius: 1px;
+        background-color: #6157F6;
+    }
+    &__meta-label {
+        background-color: #6157F6;
+        color: white;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-weight: 300;
+    }
+    &__author {
+        display: flex;
+        align-items: center;
+        margin-top: 24px;
+        gap: 32px;
+    }
+    &__author-img {
+        border-radius: 50%;
+        width: 140px;
+        height: 140px;
+        object-fit: cover;
+        object-position: 50% 50%;
+        flex-shrink: 0;
+    }
+    &__author-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+    &__author-name {
+        font-weight: 500;
+    }
+    &__author-text {
+        font-weight: 500;
+        color: #6C6C6C;
+    }
+    &__price {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        flex: 0 0 280px;
+        margin-top: 24px;
+    }
+    &__price-title {
+        color: #6C6C6C;
+        font-weight: 300;
+    }
+    &__price-group {
+        display: flex;
+        align-items: end;
+        flex-shrink: 0;
+        gap: 4px;
+    }
+    &__price-value {
+        font-weight: 500;
+        color: #252525;
+        flex-shrink: 0;
+    }
+    &__price-prefix {
+        font-weight: 500;
+        color: #252525;
+        margin-bottom: 5px;
+        flex-shrink: 0;
+    }
+    &__price-top {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    &__price-btn {}
 }
 
 .single-content {
@@ -45,12 +132,38 @@
             padding: 0 16px;
         }
         &__date {
-            padding: 0 16px;
-            margin-top: 16px;
         }
         &__img {
             margin-top: 32px;
             margin-bottom: 16px;
+        }
+        &__head {
+            flex-direction: column;
+            gap: 16px;
+        }
+        &__meta {
+            padding: 0 16px;
+            gap: 16px;
+            margin-top: 16px;
+        }
+        &__price {
+            flex: 1 1 auto;
+            padding: 0 16px;
+            flex-direction: row;
+            align-items: stretch;
+            justify-content: space-between;
+            margin-top: 16px;
+        }
+        &__price-top {
+            justify-content: space-evenly;
+        }
+        &__author {
+            padding: 0 16px;
+            margin-top: 16px;
+        }
+        &__author-img {
+            width: 120px;
+            height: 120px;
         }
     }
 

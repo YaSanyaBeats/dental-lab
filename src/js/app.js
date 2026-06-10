@@ -141,19 +141,21 @@ function initSwipers() {
         },
     });
 
-    window.catalogMobile = new Swiper('.catalog__panel', {
-        slidesPerView: 'auto',
-        pagination: {
-            el: '.catalog__pagination',
-            type: 'bullets',
-            clickable: true,
-            bulletClass: 'pagination__dot',
-            bulletActiveClass: 'pagination__dot_active',
-            bulletElement: 'div',
-            modifierClass: 'pagination-',
-            renderBullet: renderBulletsPagination
-        },
-    })
+    if(window.isTablet) {
+        window.catalogMobile = new Swiper('.catalog__panel', {
+            slidesPerView: 'auto',
+            pagination: {
+                el: '.catalog__pagination',
+                type: 'bullets',
+                clickable: true,
+                bulletClass: 'pagination__dot',
+                bulletActiveClass: 'pagination__dot_active',
+                bulletElement: 'div',
+                modifierClass: 'pagination-',
+                renderBullet: renderBulletsPagination
+            },
+        })
+    }
 
     if(window.isTablet) {
         window.advantages = new Swiper('.advantages__track-wrapper', {
@@ -513,6 +515,21 @@ function initUIKit() {
             offset: '164px'
         });
     }
+
+    $('.close-popup_btn').click(function(event) {
+        event.preventDefault();
+        let modal = $(this).parents('.uk-offcanvas, .uk-modal');
+        if(modal.length) {
+            if($(modal).hasClass('uk-offcanvas')) {
+                UIkit.offcanvas(modal).hide();
+                console.log(modal);
+            }
+            if($(modal).hasClass('uk-modal')) {
+                UIkit.modal(modal).hide();
+            }
+            
+        }
+    })
 }
 
 const VIEWPORT_MOBILE = 768;
@@ -570,6 +587,212 @@ async function initMap() {
     );
 }
 
+function initFormAttach() {
+    const ATTACH_MAX_BYTES = 10 * 1024 * 1024;
+
+    function formatAttachFileSize(bytes) {
+        if (bytes < 1024) {
+            return `${bytes} б`;
+        }
+        if (bytes < 1024 * 1024) {
+            return `${(bytes / 1024).toFixed(1).replace(/\.0$/, '')} Кб`;
+        }
+        return `${(bytes / (1024 * 1024)).toFixed(1).replace(/\.0$/, '')} Мб`;
+    }
+
+    function parseAttachAcceptExtensions(acceptAttr) {
+        if (!acceptAttr || !String(acceptAttr).trim()) {
+            return ['.pdf', '.jpg', '.jpeg', '.png'];
+        }
+        return acceptAttr.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
+    }
+
+    function attachFileExtensionAllowed(fileName, extensions) {
+        const dot = fileName.lastIndexOf('.');
+        const ext = dot >= 0 ? fileName.slice(dot).toLowerCase() : '';
+        return extensions.includes(ext);
+    }
+
+    document.querySelectorAll('.attach').forEach((root) => {
+        const input = root.querySelector('.attach__file-input');
+        const listEl = root.querySelector('.attach__files');
+        const trigger = root.querySelector('.attach__file-label');
+        if (!input || !listEl) {
+            return;
+        }
+
+        const allowedExts = parseAttachAcceptExtensions(input.getAttribute('accept'));
+        const dt = new DataTransfer();
+
+        function syncInputFiles() {
+            input.files = dt.files;
+        }
+
+        function appendFileRow(file) {
+            const row = document.createElement('div');
+            row.className = 'attach__files-elem';
+
+            const icon = document.createElement('img');
+            icon.src = 'images/icons/trash.svg';
+            icon.className = 'attach__files-elem-icon';
+            icon.alt = '';
+
+            const meta = document.createElement('div');
+            meta.className = 'attach__files-elem-meta';
+
+            const title = document.createElement('div');
+            title.className = 'attach__files-elem-title text_16 text_mobile-14';
+            title.textContent = file.name;
+
+            const hint = document.createElement('div');
+            hint.className = 'attach__files-elem-hint text_14 text_mobile-12';
+            hint.textContent = formatAttachFileSize(file.size);
+
+            meta.appendChild(title);
+            meta.appendChild(hint);
+            row.appendChild(icon);
+            row.appendChild(meta);
+            listEl.appendChild(row);
+
+            icon.addEventListener('click', () => {
+                const idx = Array.from(listEl.children).indexOf(row);
+                if (idx === -1) {
+                    return;
+                }
+                dt.items.remove(idx);
+                row.remove();
+                syncInputFiles();
+            });
+        }
+
+        if (trigger) {
+            trigger.addEventListener('click', () => {
+                input.click();
+            });
+        }
+
+        input.addEventListener('change', () => {
+            const picked = Array.from(input.files || []);
+            for (const file of picked) {
+                if (file.size > ATTACH_MAX_BYTES) {
+                    alert(`Файл «${file.name}» больше 10 Мб.`);
+                    continue;
+                }
+                if (!attachFileExtensionAllowed(file.name, allowedExts)) {
+                    alert(`Файл «${file.name}» недопустимого формата. Разрешены: PDF, JPG, JPEG, PNG.`);
+                    continue;
+                }
+                dt.items.add(file);
+                appendFileRow(file);
+            }
+            syncInputFiles();
+        });
+    });
+}
+
+function initAjax() {
+    const formConfig = {
+        name: {
+            required: true,
+        },
+        phone: {
+            required: true,
+            phoneMask: true
+        },
+        privacy: {
+            required: true
+        },
+    };
+
+    function validateForm($form, formData) {
+        const valuesByName = {};
+
+        formData.forEach((item) => {
+            if (!item || !item.name) {
+                return;
+            }
+            valuesByName[item.name] = String(item.value || '').trim();
+        });
+
+        Object.keys(formConfig).forEach((fieldName) => {
+            const $field = $form.find(`[name="${fieldName}"]`);
+            $field.removeClass('input_error checkbox_error');
+        });
+
+        let isValid = true;
+
+        Object.entries(formConfig).forEach(([fieldName, rules]) => {
+            const $field = $form.find(`[name="${fieldName}"]`);
+            const value = valuesByName[fieldName] || '';
+            const hasField = Object.prototype.hasOwnProperty.call(valuesByName, fieldName);
+            const isCheckbox = $field.length && $field.first().attr('type') === 'checkbox';
+
+            let fieldInvalid = false;
+
+            if (rules.required) {
+                if (isCheckbox) {
+                    if (!$field.filter(':checked').length) {
+                        fieldInvalid = true;
+                    }
+                } else if (!hasField || !value) {
+                    fieldInvalid = true;
+                }
+            }
+
+            if (rules.phoneMask && value.length !== 16) {
+                fieldInvalid = true;
+            }
+
+            if (fieldInvalid) {
+                isValid = false;
+                
+                if ($field.length) {
+                    if (isCheckbox) {
+                        console.log($field);
+                        $field.parents('.checkbox').addClass('checkbox_error');
+                    } else {
+                        $field.parents('.input__field').addClass('input__field_error');
+                    }
+                }
+            }
+        });
+
+        return isValid;
+    }
+    
+    $('.ajax-form').on('submit', function(event) {
+        event.preventDefault();
+        const $form = $(this);
+        const data = $form.serializeArray();
+
+        if (!validateForm($form, data)) {
+            return;
+        }
+
+        const $btn = $($form.find('.ajax-form__btn'));
+        const copyHTML = $btn.html();
+        $btn.html('<div uk-spinner="ratio: 0.5"></div>');
+        $btn.addClass('button_disabled');
+        setTimeout(() => {
+            $btn.html(copyHTML);
+            $btn.removeClass('button_disabled');
+            $form.addClass('ajax-form_success');
+        }, 1000);
+    })
+
+    $('.full-form__success-btn').on('click', function(event) {
+        $('.ajax-form_success').removeClass('ajax-form_success');
+    })
+
+    $('.input').on('input', function(event) {
+        $(this).parents('.input__field_error').removeClass('input__field_error');
+    })
+
+    $('.checkbox').on('change', function(event) {
+        $(this).removeClass('checkbox_error');
+    })
+}
+
 $(document).ready(function () {
     refreshViewportFlags();
     initSwipers();
@@ -579,4 +802,6 @@ $(document).ready(function () {
     initCatalogAsideImages();
     initUIKit();
     initMap();
+    initFormAttach();
+    initAjax();
 });
